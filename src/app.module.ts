@@ -4,6 +4,8 @@ import { CategoriaModule } from './categoria/categoria.module';
 import { Categoria } from './categoria/entities/categoria.entity';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { ProdutoModule } from './produtos/produto.module';
+import { Produtos } from './produtos/entities/produtos.entity';
 
 @Module({
   imports: [
@@ -14,10 +16,11 @@ import { AppService } from './app.service';
       username: 'root',
       password: '21081992',
       database: 'db_farmacia',
-      entities: [Categoria],
+      entities: [Categoria, Produtos],
       synchronize: true,
     }),
     CategoriaModule,
+    ProdutoModule,
   ],
   controllers: [AppController],
   providers: [AppService],
